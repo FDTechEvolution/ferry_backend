@@ -19,6 +19,7 @@ class Slide extends Model
         'color',
         'image_id',
         'isactive',
+        'is_home_display',
         'status',
         'description',
         'icon',

@@ -39,6 +39,14 @@ async function showInHomepage(e) {
     else $.SOW.core.toast.show('danger', '', res.msg, 'top-end', 0, true);
 }
 
+async function toggleHomeDisplay(e) {
+    let response = await fetch(`/ajax/slide/home-display/${e.value}`)
+    let res = await response.json()
+
+    if(res.status === 'success') $.SOW.core.toast.show('success', '', res.msg, 'top-end', 0, true);
+    else $.SOW.core.toast.show('danger', '', res.msg, 'top-end', 0, true);
+}
+
 function resetImage() {
     const remove = document.querySelector('#remove-picture')
     if(remove) remove.click()

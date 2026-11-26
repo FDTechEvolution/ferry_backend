@@ -10,10 +10,13 @@ use App\Models\Slide;
 
 class SlideController extends Controller
 {
-    public function getBlog() {
+    public function getBlog(Request $request) {
         $blog = Slide::where('isactive', 'Y')
                         ->where('status', 'CO')
                         ->where('type', 'BLOG')
+                        ->when($request->home === 'Y', function ($query) {
+                            $query->where('is_home_display', 'Y');
+                        })
                         ->with('image')
                         ->orderBy('sort', 'ASC')
                         ->get();

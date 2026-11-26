@@ -68,6 +68,7 @@
                             <th class="text-center" style="width: 120px;">Image</th>
                             <th>Title</th>
                             <th class="text-center">Status</th>
+                            <th class="text-center">Home</th>
                             <th class="text-center">Action</th>
                         </tr>
                     </thead>
@@ -86,6 +87,12 @@
                                 <td>
                                     <label class="align-items-center text-center">
                                         <input class="d-none-cloaked" type="checkbox" name="switch-checkbox" value="{{ $slide->id }}" @checked($slide->isactive == 'Y') onClick="showInHomepage(this)">
+                                        <i class="switch-icon switch-icon-primary switch-icon-sm"></i>
+                                    </label>
+                                </td>
+                                <td>
+                                    <label class="align-items-center text-center">
+                                        <input class="d-none-cloaked" type="checkbox" name="switch-home-display" value="{{ $slide->id }}" @checked(($slide->is_home_display ?? 'N') == 'Y') onClick="toggleHomeDisplay(this)">
                                         <i class="switch-icon switch-icon-primary switch-icon-sm"></i>
                                     </label>
                                 </td>

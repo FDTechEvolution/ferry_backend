@@ -167,4 +167,19 @@ class SlideController extends Controller
         if($slide->save()) return response()->json(['msg' => 'Status show updated.', 'status' => 'success']);
         else return response()->json(['msg' => 'Something is wrong. Please try again.', 'status' => 'fail']);
     }
+
+    public function updateHomeDisplay(string $id = null) {
+        $slide = Slide::find($id);
+        if (! $slide) {
+            return response()->json(['msg' => 'Blog not found.', 'status' => 'fail']);
+        }
+
+        $slide->is_home_display = $slide->is_home_display == 'Y' ? 'N' : 'Y';
+
+        if ($slide->save()) {
+            return response()->json(['msg' => 'Home display updated.', 'status' => 'success']);
+        }
+
+        return response()->json(['msg' => 'Something is wrong. Please try again.', 'status' => 'fail']);
+    }
 }

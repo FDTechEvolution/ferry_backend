@@ -299,6 +299,7 @@ Route::middleware('auth')->group(function () {
 
         // AJAX
         Route::get('/ajax/slide/show-in-homepage/{id}', 'updateShowInHomepage')->name('slide-show');
+        Route::get('/ajax/slide/home-display/{id}', 'updateHomeDisplay')->name('slide-home-display');
     });
 
     Route::controller(BillboardController::class)->group(function () {

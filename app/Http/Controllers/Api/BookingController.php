@@ -317,8 +317,13 @@ class BookingController extends Controller
     }
 
     private function promoCode($promocode, $route_id) {
-        $promotion = Promotions::where('code', $promocode)->where('isactive', 'Y')->whereColumn('times_used', '<', 'times_use_max')->first();
-        if(isset($promocode)) {
+        $promotion = Promotions::where('code', $promocode)
+            ->where(function ($query) {
+                $query->where('isactive', 'Y')->orWhere('isdefault', 'Y');
+            })
+            ->whereColumn('times_used', '<', 'times_use_max')
+            ->first();
+        if($promotion) {
             $p_lines = $this->getPromotionLines($promotion->id);
             foreach($route_id as $r_id) {
                 $route = Route::find($r_id);

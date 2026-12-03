@@ -26,6 +26,7 @@ class Promotions extends Model
         'times_use_max',
         'title',
         'isactive',
+        'isshow',
         'image_id',
         'created_at',
         'isfreecreditcharge',

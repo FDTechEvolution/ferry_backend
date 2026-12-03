@@ -20,8 +20,24 @@
 
                     <th class="text-end">Times to use Max</th>
                     <th class="text-end">Used</th>
-                    <th>Active&Show</th>
-                    <th>Web Default</th>
+                    <th>
+                        Active
+                        <i class="fi fi-help text-muted ms-1" role="button" tabindex="0"
+                            data-bs-toggle="tooltip" data-bs-placement="top"
+                            title="Enable for use — promo code can be applied when booking."></i>
+                    </th>
+                    <th>
+                        Show
+                        <i class="fi fi-help text-muted ms-1" role="button" tabindex="0"
+                            data-bs-toggle="tooltip" data-bs-placement="top"
+                            title="Send to frontend — show this promotion on the website."></i>
+                    </th>
+                    <th>
+                        Web Default
+                        <i class="fi fi-help text-muted ms-1" role="button" tabindex="0"
+                            data-bs-toggle="tooltip" data-bs-placement="top"
+                            title="Default promo applied to any booking on the website."></i>
+                    </th>
                     <th>Actions</th>
                 </tr>
             </thead>
@@ -54,6 +70,13 @@
                         <span class="badge bg-success-soft">Active</span>
                         @else
                         <span class="badge bg-secondary-soft">Disable</span>
+                        @endif
+                    </td>
+                    <td>
+                        @if (($item['isshow'] ?? 'N') == 'Y')
+                        <span class="badge bg-success-soft">Show</span>
+                        @else
+                        <span class="badge bg-secondary-soft">Hide</span>
                         @endif
                     </td>
                     <td>

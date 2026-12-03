@@ -79,7 +79,18 @@
                         <div class="form-check mb-2">
                             <input class="form-check-input form-check-input-success" type="checkbox" value="Y" id="isactive" name="isactive" checked>
                             <label class="form-check-label" for="isactive">
-                                Active and Show on home page.
+                                Enable for use (promo code can be applied).
+                            </label>
+                        </div>
+                    </div>
+                </div>
+                <div class="row mb-2">
+                    <label class="col-12 col-md-3 col-form-label-sm">Show</label>
+                    <div class="col-12 col-md-7">
+                        <div class="form-check mb-2">
+                            <input class="form-check-input form-check-input-success" type="checkbox" value="Y" id="isshow" name="isshow" checked>
+                            <label class="form-check-label" for="isshow">
+                                Send to frontend (show on website).
                             </label>
                         </div>
                     </div>

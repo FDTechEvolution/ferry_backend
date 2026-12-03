@@ -91,6 +91,7 @@ class PromotionController extends Controller
             'times_use_max' => $request->times_use_max,
             'title' => $request->title,
             'isactive' => isset($request->isactive) ? 'Y' : 'N',
+            'isshow' => isset($request->isshow) ? 'Y' : 'N',
             'isdefault' => isset($request->isdefault) ? 'Y' : 'N',
             'depart_date_start' => $startDate,
             'depart_date_end' => $endDate,
@@ -104,14 +105,8 @@ class PromotionController extends Controller
             'isfreeprivatetaxi' => isset($request->isfreeprivatetaxi) ? 'Y' : 'N'
         ]);
 
-
-
-
         if (!$promotion) {
             return redirect()->route('promotion-index')->withFail('Something is wrong. Please try again.');
-        }
-        if (!isset($request->isactive)) {
-            $promotion->isactive = 'N';
         }
 
         //check has image
@@ -168,7 +163,8 @@ class PromotionController extends Controller
         $promotion->discount = $request->discount;
         $promotion->discount_type = $request->discount_type;
         $promotion->times_use_max = $request->times_use_max;
-        $promotion->isactive = $request->isactive;
+        $promotion->isactive = isset($request->isactive) ? 'Y' : 'N';
+        $promotion->isshow = isset($request->isshow) ? 'Y' : 'N';
         $promotion->isdefault = isset($request->isdefault) ? 'Y' : 'N';
         $promotion->description = $request->description;
         $promotion->depart_date_start = $startDate;

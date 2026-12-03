@@ -18,9 +18,14 @@ class PromotionResource extends JsonResource
         return [
             'title' => $this->title,
             'code' => $this->code,
-            'description'=>$this->description,
-            'image'=>isset($request->image->path)?$request->image->path:'',
-            'created_at'=>Carbon::parse($request->created_at)->format('d M Y h:i')
+            'description' => $this->description,
+            'image' => $this->image->path ?? '',
+            'isactive' => $this->isactive,
+            'isshow' => $this->isshow ?? 'N',
+            'isdefault' => $this->isdefault,
+            'created_at' => $this->created_at
+                ? Carbon::parse($this->created_at)->format('d M Y h:i')
+                : null,
         ];
     }
 }

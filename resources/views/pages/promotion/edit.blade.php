@@ -216,85 +216,125 @@
                         <hr>
                         <div class="row">
                             <div class="col-12 col-lg-6 border-end">
-                                <strong>Station From</strong>
-                                <a href="#" data-href="{{ route('promotion.addStation', ['id' => $promotion->id, 'type' => 'STATION_FROM']) }}" data-ajax-modal-size="modal-md" data-ajax-modal-centered="true" data-ajax-modal-callback-function="" class="js-ajax-modal" data-ajax-modal-backdrop="static"><i class="fa-solid fa-square-plus"></i>
-                                    Add/Remove</a>
+                                <div class="d-flex align-items-center justify-content-between mb-2">
+                                    <div>
+                                        <strong>สถานีต้นทาง (Station From)</strong>
+                                        <div class="text-muted smaller">ใช้ได้กับสถานีต้นทางที่เลือก</div>
+                                    </div>
+                                    <a href="#"
+                                        data-href="{{ route('promotion.addStation', ['id' => $promotion->id, 'type' => 'STATION_FROM']) }}"
+                                        data-ajax-modal-size="modal-lg"
+                                        data-ajax-modal-centered="true"
+                                        data-ajax-modal-callback-function=""
+                                        class="js-ajax-modal btn btn-sm btn-outline-success"
+                                        data-ajax-modal-backdrop="static">
+                                        <i class="fa-solid fa-square-plus"></i> เลือกสถานี
+                                    </a>
+                                </div>
 
-                                <table class="table table-sm table-datatable" data-lng-empty="None" data-lng-page-info="_TOTAL_ stations" data-lng-filtered="(filtered from _MAX_ total entries)" data-lng-loading="Loading..." data-lng-processing="Processing..." data-lng-search="Search..." data-lng-norecords="No matching records found" data-lng-sort-ascending=": activate to sort column ascending" data-lng-sort-descending=": activate to sort column descending" data-main-search="true" data-column-search="false" data-row-reorder="false" data-col-reorder="false" data-responsive="true" data-header-fixed="false" data-select-onclick="false" data-enable-paging="true" data-enable-col-sorting="false" data-autofill="false" data-group="false" data-items-per-page="10" data-enable-column-visibility="false" data-lng-column-visibility="Column Visibility" data-enable-export="false">
-                                    <thead>
-                                        <tr>
-                                            <th>#</th>
-                                            <th>Station Name</th>
-
-                                        </tr>
-                                    </thead>
-                                    <tbody>
-                                        @foreach ($promotion->promotionStationFroms as $index => $station)
-                                        <tr>
-                                            <td>{{ $index + 1 }}</td>
-                                            <td>{{ sprintf('%s-%s', $station->nickname, $station->name) }}</td>
-
-                                        </tr>
-                                        @endforeach
-                                    </tbody>
-                                </table>
+                                @if ($promotion->promotionStationFroms->isEmpty())
+                                    <p class="text-muted smaller mb-0">ยังไม่จำกัด — ใช้ได้ทุกสถานีต้นทาง</p>
+                                @else
+                                    <table class="table table-sm table-bordered mb-0">
+                                        <thead>
+                                            <tr>
+                                                <th style="width:40px;">#</th>
+                                                <th>Station Name</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            @foreach ($promotion->promotionStationFroms as $index => $station)
+                                            <tr>
+                                                <td>{{ $index + 1 }}</td>
+                                                <td>{{ sprintf('%s - %s', $station->nickname, $station->name) }}</td>
+                                            </tr>
+                                            @endforeach
+                                        </tbody>
+                                    </table>
+                                @endif
                             </div>
                             <div class="col-12 col-lg-6">
-                                <strong>Station To</strong>
-                                <a href="#" data-href="{{ route('promotion.addStation', ['id' => $promotion->id, 'type' => 'STATION_TO']) }}" data-ajax-modal-size="modal-md" data-ajax-modal-centered="true" data-ajax-modal-callback-function="" class="js-ajax-modal" data-ajax-modal-backdrop="static"><i class="fa-solid fa-square-plus"></i>
-                                    Add/Remove</a>
-                                <table class="table table-sm table-datatable" data-lng-empty="None" data-lng-page-info="_TOTAL_ stations" data-lng-filtered="(filtered from _MAX_ total entries)" data-lng-loading="Loading..." data-lng-processing="Processing..." data-lng-search="Search..." data-lng-norecords="No matching records found" data-lng-sort-ascending=": activate to sort column ascending" data-lng-sort-descending=": activate to sort column descending" data-main-search="true" data-column-search="false" data-row-reorder="false" data-col-reorder="false" data-responsive="true" data-header-fixed="false" data-select-onclick="false" data-enable-paging="true" data-enable-col-sorting="false" data-autofill="false" data-group="false" data-items-per-page="10" data-enable-column-visibility="false" data-lng-column-visibility="Column Visibility" data-enable-export="false">
-                                    <thead>
-                                        <tr>
-                                            <th>#</th>
-                                            <th>Station Name</th>
+                                <div class="d-flex align-items-center justify-content-between mb-2">
+                                    <div>
+                                        <strong>สถานีปลายทาง (Station To)</strong>
+                                        <div class="text-muted smaller">ใช้ได้กับสถานีปลายทางที่เลือก</div>
+                                    </div>
+                                    <a href="#"
+                                        data-href="{{ route('promotion.addStation', ['id' => $promotion->id, 'type' => 'STATION_TO']) }}"
+                                        data-ajax-modal-size="modal-lg"
+                                        data-ajax-modal-centered="true"
+                                        data-ajax-modal-callback-function=""
+                                        class="js-ajax-modal btn btn-sm btn-outline-success"
+                                        data-ajax-modal-backdrop="static">
+                                        <i class="fa-solid fa-square-plus"></i> เลือกสถานี
+                                    </a>
+                                </div>
 
-                                        </tr>
-                                    </thead>
-                                    <tbody>
-                                        @foreach ($promotion->promotionStationTos as $index => $station)
-                                        <tr>
-                                            <td>{{ $index + 1 }}</td>
-                                            <td>{{ sprintf('%s-%s', $station->nickname, $station->name) }}</td>
-
-                                        </tr>
-                                        @endforeach
-                                    </tbody>
-                                </table>
+                                @if ($promotion->promotionStationTos->isEmpty())
+                                    <p class="text-muted smaller mb-0">ยังไม่จำกัด — ใช้ได้ทุกสถานีปลายทาง</p>
+                                @else
+                                    <table class="table table-sm table-bordered mb-0">
+                                        <thead>
+                                            <tr>
+                                                <th style="width:40px;">#</th>
+                                                <th>Station Name</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            @foreach ($promotion->promotionStationTos as $index => $station)
+                                            <tr>
+                                                <td>{{ $index + 1 }}</td>
+                                                <td>{{ sprintf('%s - %s', $station->nickname, $station->name) }}</td>
+                                            </tr>
+                                            @endforeach
+                                        </tbody>
+                                    </table>
+                                @endif
                             </div>
                         </div>
                         <hr>
                         <div class="row">
                             <div class="col-12">
-                                <strong>Route</strong>
-                                <a href="#" data-href="{{ route('promotion.addRoute', ['id' => $promotion->id, 'type' => 'ROUTE']) }}" data-ajax-modal-size="modal-lg" data-ajax-modal-centered="true" data-ajax-modal-callback-function="" class="js-ajax-modal" data-ajax-modal-backdrop="static"><i class="fa-solid fa-square-plus"></i>
-                                    Add/Remove</a>
+                                <div class="d-flex align-items-center justify-content-between mb-2">
+                                    <div>
+                                        <strong>เส้นทาง (Route)</strong>
+                                        <div class="text-muted smaller">ใช้ได้กับเส้นทางที่เลือก</div>
+                                    </div>
+                                    <a href="#"
+                                        data-href="{{ route('promotion.addRoute', ['id' => $promotion->id, 'type' => 'ROUTE']) }}"
+                                        data-ajax-modal-size="modal-xl"
+                                        data-ajax-modal-centered="true"
+                                        data-ajax-modal-callback-function=""
+                                        class="js-ajax-modal btn btn-sm btn-outline-success"
+                                        data-ajax-modal-backdrop="static">
+                                        <i class="fa-solid fa-square-plus"></i> เลือกเส้นทาง
+                                    </a>
+                                </div>
 
-                                <table class="table table-sm table-datatable table-hover" data-lng-empty="None" data-lng-page-info="None" data-lng-filtered="(filtered from _MAX_ total entries)" data-lng-loading="Loading..." data-lng-processing="Processing..." data-lng-search="Search..." data-lng-norecords="No matching records found" data-lng-sort-ascending=": activate to sort column ascending" data-lng-sort-descending=": activate to sort column descending" data-main-search="true" data-column-search="false" data-row-reorder="false" data-col-reorder="false" data-responsive="true" data-header-fixed="false" data-select-onclick="false" data-enable-paging="true" data-enable-col-sorting="false" data-autofill="false" data-group="false" data-items-per-page="10" data-enable-column-visibility="false" data-lng-column-visibility="Column Visibility" data-enable-export="false">
-                                    <thead>
-                                        <tr>
-                                            <th>#</th>
-                                            <th>Partner</th>
-                                            <th>Route</th>
-                                            <th class="text-center">Arrive/Depart Time</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody>
-                                        @foreach ($promotionRoutes as $index => $route)
-                                        <tr>
-                                            <td class="text-center">
-                                                {{ $index + 1 }}
-
-                                            </td>
-                                            <td>{{ $route->name }}</td>
-                                            <td>{{ $route->route_name }}</td>
-                                            <td class="text-center">{{ date('H:i', strtotime($route->depart_time)) }}/{{ date('H:i', strtotime($route->arrive_time)) }}
-                                            </td>
-
-                                        </tr>
-                                        @endforeach
-                                    </tbody>
-                                </table>
+                                @if (empty($promotionRoutes))
+                                    <p class="text-muted smaller mb-0">ยังไม่จำกัด — ใช้ได้ทุกเส้นทาง</p>
+                                @else
+                                    <table class="table table-sm table-bordered table-hover mb-0">
+                                        <thead>
+                                            <tr>
+                                                <th style="width:40px;">#</th>
+                                                <th>Partner</th>
+                                                <th>Route</th>
+                                                <th class="text-center">Arrive/Depart Time</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            @foreach ($promotionRoutes as $index => $route)
+                                            <tr>
+                                                <td class="text-center">{{ $index + 1 }}</td>
+                                                <td>{{ $route->name }}</td>
+                                                <td>{{ $route->route_name }}</td>
+                                                <td class="text-center">{{ date('H:i', strtotime($route->depart_time)) }}/{{ date('H:i', strtotime($route->arrive_time)) }}</td>
+                                            </tr>
+                                            @endforeach
+                                        </tbody>
+                                    </table>
+                                @endif
                             </div>
                         </div>
 

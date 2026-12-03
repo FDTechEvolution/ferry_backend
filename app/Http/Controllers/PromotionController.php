@@ -204,7 +204,11 @@ class PromotionController extends Controller
     {
         $type = request()->type;
 
-        $sql = 'select s.id,s.name,s.nickname,pl.id as promotion_line_id,pl.isactive from stations s left join promotion_lines pl on (s.id = pl.station_id and pl.type=? and pl.promotion_id = ?) order by s.name ASC';
+        $sql = 'select s.id, s.name, s.nickname, s.thai_name, pl.id as promotion_line_id, pl.isactive
+            from stations s
+            left join promotion_lines pl on (s.id = pl.station_id and pl.type = ? and pl.promotion_id = ?)
+            where s.isactive = "Y" and s.status = "CO"
+            order by s.name ASC';
 
         $stations = DB::select($sql, [$type, $id]);
         return view('pages.promotion.modal.add_station', ['stations' => $stations, 'type' => $type, 'id' => $id]);

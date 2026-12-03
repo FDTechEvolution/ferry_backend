@@ -83,38 +83,17 @@ class BookingController extends Controller
                 $_discount_amount = 0;
                 $p_line = $this->getPromotionLines($_promotion->id);
                 foreach($request->route_id as $_route) {
-                    $amount = 0;
-                    $discount_amount = 0;
                     $_r = $this->getRoute($_route);
-                    $pr = array_search($_route, $p_line['route']);
-                    $fr = array_search($_r->station_from_id, $p_line['from']);
-                    $tr = array_search($_r->station_to_id, $p_line['to']);
-                    if($pr == '' && $fr == '' && $tr == '') {
-                        if($_r->ispromocode == 'Y') {
-                            $amount += $_r->regular_price*$request->passenger;
-                            $amount += $_r->child_price*$request->child_passenger;
-                            $amount += $_r->infant_price*$request->infant_passenger;
-                            $discount_amount = PromotionHelper::promoDiscount($amount, $_promo);
-
-                            $_discount_amount += $discount_amount - $amount;
-                        }
+                    if (!$_r || !PromotionHelper::routeModelMatchesPromo($p_line, $_r)) {
+                        continue;
                     }
-                    else {
-                        $p_line_route = !empty($p_line['route']) ? $p_line['route'][$pr] : '';
-                        $p_line_from = !empty($p_line['from']) ? $p_line['from'][$fr] : '';
-                        $p_line_to = !empty($p_line['to']) ? $p_line['to'][$tr] : '';
-                        if($_r->ispromocode == 'Y' && $_r->id == $p_line_route ||
-                            $_r->ispromocode == 'Y' && $_r->station_from_id == $p_line_from ||
-                            $_r->ispromocode == 'Y' && $_r->station_to_id == $p_line_to
-                        ){
-                            $amount += $_r->regular_price*$request->passenger;
-                            $amount += $_r->child_price*$request->child_passenger;
-                            $amount += $_r->infant_price*$request->infant_passenger;
-                            $discount_amount = PromotionHelper::promoDiscount($amount, $_promo);
 
-                            $_discount_amount += $discount_amount - $amount;
-                        }
-                    }
+                    $amount = 0;
+                    $amount += $_r->regular_price * $request->passenger;
+                    $amount += $_r->child_price * $request->child_passenger;
+                    $amount += $_r->infant_price * $request->infant_passenger;
+                    $discount_amount = PromotionHelper::promoDiscount($amount, $_promo);
+                    $_discount_amount += $discount_amount - $amount;
                 }
 
                 $payment = PaymentHelper::updatePromoCodeDiscount($payment_id, $_promo->id, $_discount_amount);
@@ -234,42 +213,26 @@ class BookingController extends Controller
                 $payment = PaymentHelper::createPaymentFromBooking($booking->id);
 
                 // update promoCode
-                if(!empty($_promo)) {
+                if(!empty($_promo) && !empty($_promo_id)) {
                     $_discount_amount = 0;
                     $p_line = $this->getPromotionLines($_promo_id);
                     foreach($request->route_id as $index => $_route) {
-                        $amount = 0;
-                        $discount_amount = 0;
+                        $promoForRoute = $_promo[$index] ?? null;
+                        if (empty($promoForRoute) || !is_object($promoForRoute)) {
+                            continue;
+                        }
+
                         $_r = $this->getRoute($_route);
-                        $pr = array_search($_route, $p_line['route']);
-                        $fr = array_search($_r->station_from_id, $p_line['from']);
-                        $tr = array_search($_r->station_to_id, $p_line['to']);
-                        if($pr == '' && $fr == '' && $tr == '') {
-                            if($_r->ispromocode == 'Y') {
-                                $amount += $_r->regular_price*$request->passenger;
-                                $amount += $_r->child_price*$request->child_passenger;
-                                $amount += $_r->infant_price*$request->infant_passenger;
-                                $discount_amount = PromotionHelper::promoDiscount($amount, $_promo[$index]);
-
-                                $_discount_amount += $discount_amount - $amount;
-                            }
+                        if (!$_r || !PromotionHelper::routeModelMatchesPromo($p_line, $_r)) {
+                            continue;
                         }
-                        else {
-                            $p_line_route = !empty($p_line['route']) ? $p_line['route'][$pr] : '';
-                            $p_line_from = !empty($p_line['from']) ? $p_line['from'][$fr] : '';
-                            $p_line_to = !empty($p_line['to']) ? $p_line['to'][$tr] : '';
-                            if($_r->ispromocode == 'Y' && $_r->id == $p_line_route ||
-                                $_r->ispromocode == 'Y' && $_r->station_from_id == $p_line_from ||
-                                $_r->ispromocode == 'Y' && $_r->station_to_id == $p_line_to
-                            ){
-                                $amount += $_r->regular_price*$request->passenger;
-                                $amount += $_r->child_price*$request->child_passenger;
-                                $amount += $_r->infant_price*$request->infant_passenger;
-                                $discount_amount = PromotionHelper::promoDiscount($amount, $_promo[$index]);
 
-                                $_discount_amount += $discount_amount - $amount;
-                            }
-                        }
+                        $amount = 0;
+                        $amount += $_r->regular_price * $request->passenger;
+                        $amount += $_r->child_price * $request->child_passenger;
+                        $amount += $_r->infant_price * $request->infant_passenger;
+                        $discount_amount = PromotionHelper::promoDiscount($amount, $promoForRoute);
+                        $_discount_amount += $discount_amount - $amount;
                     }
 
                     $payment = PaymentHelper::updatePromoCodeDiscount($payment->id, $_promo_id, $_discount_amount);
@@ -323,73 +286,53 @@ class BookingController extends Controller
             })
             ->whereColumn('times_used', '<', 'times_use_max')
             ->first();
-        if($promotion) {
-            $p_lines = $this->getPromotionLines($promotion->id);
-            foreach($route_id as $r_id) {
-                $route = Route::find($r_id);
-                if(isset($route) && $route->ispromocode == 'Y') {
-                    $r = array_search($route->id, $p_lines['route']);
-                    $f = array_search($route->station_from_id, $p_lines['from']);
-                    $t = array_search($route->station_to_id, $p_lines['to']);
 
-                    if($r == '' && $f == '' && $t == '') {
-                        if($route['ispromocode'] == 'Y') {
-                            return $promotion;
-                        }
-                    }
-                    else {
-                        if($r != '' && $route['ispromocode'] == 'Y' ||
-                            $f != '' && $route['ispromocode'] == 'Y' ||
-                            $t != '' && $route['ispromocode'] == 'Y'
-                        )
-                        return $promotion;
-                    }
-                }
-            }
+        if (!$promotion) {
+            return null;
+        }
 
-            if($promotion->isfreecredircard == 'Y' || $promotion->isfreepremiumflex == 'Y') {
+        $p_lines = PromotionHelper::getPromoLines($promotion->id);
+        $routeIds = is_array($route_id) ? $route_id : [$route_id];
+
+        foreach ($routeIds as $r_id) {
+            $route = Route::find($r_id);
+            if ($route && PromotionHelper::routeModelMatchesPromo($p_lines, $route)) {
                 return $promotion;
             }
         }
-        return NULL;
+
+        // Free-addon-only promos can still attach without route fare discount match
+        if (($promotion->isfreecreditcharge ?? 'N') == 'Y' || ($promotion->isfreepremiumflex ?? 'N') == 'Y') {
+            return $promotion;
+        }
+
+        return null;
     }
 
     private function getPromotionLines($promotion_id) {
-        $promo_lines = PromotionLines::where('promotion_id', $promotion_id)->where('isactive', 'Y')->get();
-
-        $inCondition = [
-            'route' => [],
-            'from' => [],
-            'to' => []
-        ];
-
-        foreach($promo_lines as $line) {
-            if($line->type == 'ROUTE') array_push($inCondition['route'], $line->route_id);
-            if($line->type == 'STATION_FROM') array_push($inCondition['from'], $line->station_id);
-            if($line->type == 'STATION_TO') array_push($inCondition['to'], $line->station_id);
-        }
-
-        return $inCondition;
+        return PromotionHelper::getPromoLines($promotion_id);
     }
 
     private function setPromotionCode($promo, $trip_type, $depart_date) {
-        $_trip_type = false;
-        $_depart_date = false;
-        $_booking_date = false;
-        $_station = false;
+        if (empty($promo) || !is_object($promo)) {
+            return null;
+        }
 
         $_date = explode('-', $depart_date);
-        $_departdate = $_date[2].'/'.$_date[1].'/'.$_date[0];
+        if (count($_date) < 3) {
+            return null;
+        }
+        $_departdate = $_date[2] . '/' . $_date[1] . '/' . $_date[0];
 
         $_trip_type = PromotionHelper::promoTripType($promo->trip_type, $trip_type);
         $_depart_date = PromotionHelper::promoDepartDate($promo, $_departdate);
         $_booking_date = PromotionHelper::promoBookingDate($promo);
-        // $_station = PromotionHelper::promoStation($promo, $promo->station_from_id, $promo->station_to_id);
 
-        if($_trip_type && $_depart_date && $_booking_date) {
+        if ($_trip_type && $_depart_date && $_booking_date) {
             return $promo;
         }
-        return NULL;
+
+        return null;
     }
 
     private function setBooking($departdate, $adult, $child, $infant, $trip_type, $book_channel, $amount, $meal, $activity, $bus, $boat, $taxi, $ispremiumflex, $promo) {
